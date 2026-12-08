@@ -49,11 +49,11 @@ class Shop:
     def addrental(self):
         SelectedSkis = input("Type # of Skis")
         SelectedBoards = input("Type # of Boards")
+        SelectedCustomer = input("Input Customer ID")
         if SelectedSkis + SelectedBoards <=0:
             print("Please get more Skis/Boards")
         else:
-            NewRental = Rental(newRentID, newCustomID, input("Type # of Skis"), input("Type # of Snowboards"))
-            newRentID += 1
+            NewRental = Rental(newRentID, SelectedCustomer, SelectedSkis, SelectedBoards)
             print(newRentID)
             newRentID += 1
         #makes a new rental object
@@ -75,6 +75,7 @@ class Shop:
         Snowboards = Rental.SnowboardsRent
         Time = Rental.RentLength
         FullPrice = ((Skis * 15) + (Snowboards * 10)) * Time
+        self.TotalIncome += FullPrice
         return FullPrice
         #completes current rental
 
