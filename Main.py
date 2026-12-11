@@ -1,29 +1,29 @@
 import FinalPro
 
-def setupInventory():
-	FinalPro.Shop.setupinventory(input("Select Total Pairs of Skis: "), input("Select Total Snowboards: "))
+def setupInventory(shop):
+	shop.setupinventory()
 
-def addCustomers():
-	FinalPro.Shop.addcustomer()
+def addCustomers(shop):
+	shop.addcustomer()
 
-def addRental():
-	FinalPro.Shop.addrental()
+def addRental(shop):
+	shop.addrental()
 
-def findCustomer():
-	FinalPro.Shop.findcustomer(input("CustomerID to find:"))
+def findCustomer(shop):
+	shop.findcustomer(input("CustomerID to find:"))
 
-def findRental():
-	FinalPro.Shop.findrental(input("RentalID to find:"))
+def findRental(shop):
+	shop.findrental(input("RentalID to find:"))
 
-def findCustomerRental():
-	FinalPro.Shop.findcustomerrental(input("Customer for the RentalID:"))
+def findCustomerRental(shop):
+	shop.findcustomerrental(input("Customer for the RentalID:"))
 
-def completeRental():
-	FinalPro.Shop.completerental()
+def completeRental(shop):
+	shop.completerental()
 
 
 def FullFunc():
-    setupInventory()
+    shop1 = FinalPro.Shop(30, 10, 0, 1, 1)
 
     print("")
     print("Type 1 to add a Customer")
@@ -37,6 +37,21 @@ def FullFunc():
 
     selection = input("Type here: ")
 
+    while selection != "7":
+        if selection == "1":
+            addCustomers(shop1)
+        elif selection == "2":
+            addRental(shop1)
+        elif selection == "3":
+            findCustomer(shop1)
+        elif selection == "4":
+            findRental(shop1)
+        elif selection == "5":
+            findCustomerRental(shop1)
+        elif selection == "6":
+            completeRental(shop1)
+        selection = input("Type here: ")
 
+    
 
 FullFunc()
